@@ -4,7 +4,7 @@
 
 Enterprise AI AgentOS is a portfolio project built step by step into an enterprise-style AI platform. AI agents answer business questions, analyze data and documents, and automate workflows, with humans kept in the loop for important decisions.
 
-> **202 tests passing** · All development steps complete · Production clients ready to configure
+> **226 tests passing** · All development steps complete · Quantum, SHAP, MLflow, LangGraph, A2A all wired · Production clients ready to configure
 
 ---
 
@@ -27,10 +27,15 @@ with full observability, evaluation, and enterprise deployment practices.
 | Relational DB | PostgreSQL (SQLite for dev) | Structured business data and SQL analytics |
 | Vector DB | Pinecone (in-memory for dev) | Document embeddings and semantic search for RAG |
 | ORM | SQLAlchemy (async) + Alembic | Database models, queries, and versioned migrations |
-| AI framework | LangGraph-style graph engine | Agent orchestration and conditional workflow graphs |
-| Protocols | MCP | Standardized tool discovery and execution |
-| ML | Rule-based (SHAP-ready) | Risk scoring with feature-level explainability |
-| Evaluation | Heuristic scorer (MLflow-ready) | Response quality measurement |
+| AI framework | **LangGraph** `StateGraph` | Agent orchestration with planning & reflection nodes |
+| Multi-agent protocol | **A2A** (Agent-to-Agent) | Specialists collaborate through structured messages |
+| Tool protocol | MCP (Model Context Protocol) | Standardized tool discovery and execution |
+| Quantum computing | **Qiskit + Qiskit-Aer** | Circuit construction, simulation, Bell states |
+| Symbolic math | **SymPy** | Formal unitary verification of quantum gates |
+| Scientific literature | **arXiv API** | Real-time paper retrieval for research agents |
+| ML | **XGBoost** (gradient boosted trees) | Risk scoring model |
+| Explainability | **SHAP** (`TreeExplainer`) | Exact Shapley feature attributions per prediction |
+| Experiment tracking | **MLflow** | Parameters, metrics, artefacts — full reproducibility |
 | Automation | Webhook endpoints (n8n-ready) | External workflow triggers |
 | Containers | Docker + Docker Compose | Packaging and local multi-service stack |
 | Cloud | Azure (Terraform) | Production deployment |
@@ -145,6 +150,81 @@ enterprise-ai-agentos/
 ├── pyproject.toml
 └── README.md
 ```
+
+## Scientific & Quantum Capabilities
+
+The platform includes a scientific research track built on top of its MCP tool
+layer. Any agent can autonomously call these tools to design, simulate, and
+verify quantum experiments, retrieve relevant literature, and log every run
+for reproducibility.
+
+### Quantum circuit tool (`backend/app/tools/quantum_tool.py`)
+
+Registered with MCP as `quantum_circuit`. Three operations:
+
+- **`bell_state`** — Prepare and measure the 2-qubit Bell state
+  |Φ+⟩ = (|00⟩ + |11⟩)/√2 to demonstrate entanglement. Uses Qiskit's
+  `AerSimulator` when available, falls back to the built-in statevector
+  simulator otherwise.
+- **`build_and_simulate`** — Accepts a gate sequence (H, X, Z, S, T, Rz, CX)
+  and qubit count, builds a `QuantumCircuit`, transpiles, and runs with
+  configurable `shots`. Returns measurement counts, probabilities, and the
+  full statevector.
+- **`symbolic_verify`** — Uses SymPy to construct the symbolic unitary
+  matrix for the gate sequence, computes U†U, and verifies algebraic
+  unitarity property-by-property. This acts as a formal verification
+  layer independent of the Qiskit simulation.
+
+### arXiv literature tool (`backend/app/tools/arxiv_tool.py`)
+
+Registered with MCP as `arxiv_search`. Thin wrapper around the official
+`arxiv` client — no API key required. Supports arXiv's search syntax
+(`ti:`, `abs:`, `au:`, `cat:`, AND/OR), returns titles, abstracts, authors,
+PDF URLs, DOIs, and categories. Designed to be invoked by the scientific
+research agent inside automated experimentation pipelines.
+
+### Planning & reflection mechanisms
+
+The default workflow (`backend/app/workflows/graph.py`) runs on the real
+`langgraph.StateGraph`:
+
+```
+plan → classify → ┬─(rag)─▶ retrieve_documents ─┐
+                  └─(sql)─▶ query_database    ─▶ synthesize ─▶ reflect
+                                                                  │
+                                                  (score < 0.7)  ▼
+                                                  ◀───── refine ─┤
+                                                                  │
+                                                        (score OK)
+                                                                  ▼
+                                                                 END
+```
+
+- **`plan_node`** writes an explicit plan into state before any tool runs.
+- **`reflect_node`** critiques the final answer on groundedness and
+  completeness, scores it 0.0–1.0, and the conditional edge loops back to
+  `synthesize` when the score is low (bounded by `MAX_REFLECTION_ITERATIONS`).
+- If `langgraph` is not installed, a built-in fallback executor with
+  identical semantics runs the same graph.
+
+### A2A multi-agent collaboration
+
+The orchestrator (`backend/app/agents/orchestrator.py`) uses an explicit
+Agent-to-Agent (A2A) message envelope (`A2AMessage`: sender, receiver,
+task, payload, response). Every delegation is logged to an auditable
+trail returned as `a2a_messages` in the response, and a secondary
+analyst cross-check hop demonstrates true multi-agent collaboration.
+
+### Explainability & reproducibility
+
+- **SHAP** — `risk_model.py` trains an XGBoost classifier on synthetic
+  features at module load and uses `shap.TreeExplainer` to produce exact
+  Shapley values per prediction, with `sklearn.GradientBoostingClassifier`
+  as fallback.
+- **MLflow** — `evaluation.py` logs every response evaluation (relevance,
+  completeness, safety, overall) as metrics, with the full answer stored
+  as an artefact. Risk predictions can optionally be logged with features
+  + SHAP values for full reproducibility.
 
 ## Development Roadmap
 

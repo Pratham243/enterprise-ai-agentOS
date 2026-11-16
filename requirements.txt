@@ -19,6 +19,25 @@ openai==1.58.1
 pinecone-client==5.0.1
 python-jose[cryptography]==3.3.0
 
+# --- Agent orchestration: real LangGraph -------------------------------------
+langgraph==0.2.60
+langchain-core==0.3.28
+
+# --- Scientific & Quantum tools ----------------------------------------------
+qiskit==1.3.1
+qiskit-aer==0.15.1
+sympy==1.13.3
+arxiv==2.1.3
+
+# --- ML + Explainability -----------------------------------------------------
+numpy==2.1.3
+scikit-learn==1.5.2
+xgboost==2.1.3
+shap==0.46.0
+
+# --- Experiment tracking / reproducibility -----------------------------------
+mlflow==2.19.0
+
 # --- Testing ------------------------------------------------------------------
 pytest==8.3.4
 pytest-asyncio==0.25.3

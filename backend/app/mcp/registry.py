@@ -106,5 +106,20 @@ def _register_default_tools() -> None:
         handler=lambda args: sql.run(args["query"]),
     ))
 
+    # --- Scientific & Quantum Tools (resume-aligned) ------------------------
+    # Qiskit + SymPy quantum tool
+    try:
+        from backend.app.tools.quantum_tool import register_quantum_tool
+        register_quantum_tool(mcp_registry)
+    except ImportError:
+        pass
+
+    # arXiv scientific literature retrieval
+    try:
+        from backend.app.tools.arxiv_tool import register_arxiv_tool
+        register_arxiv_tool(mcp_registry)
+    except ImportError:
+        pass
+
 
 _register_default_tools()
