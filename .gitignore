@@ -28,6 +28,11 @@ __pycache__/
 
 # --- Testing, coverage & tool caches ------------------------------------------
 .pytest_cache/
+
+# --- MLflow local experiment tracking ----------------------------------------
+# MLflow writes runs here when MLFLOW_TRACKING_URI is unset. Local-only.
+mlruns/
+mlartifacts/
 .mypy_cache/
 .ruff_cache/
 .pytype/
