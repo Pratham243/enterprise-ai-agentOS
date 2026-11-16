@@ -1,5 +1,15 @@
 # Enterprise AI AgentOS — Python dependencies
 # Install with: pip install -r requirements.txt
+#
+# Version strategy
+# ----------------
+# Pure-Python packages (FastAPI, SQLAlchemy, LangChain, etc.) are pinned to
+# known-good exact versions for reproducibility.
+#
+# Compiled / scientific packages (numpy, scikit-learn, xgboost, qiskit-aer, ...)
+# use >= constraints so pip can pick a wheel that matches whichever Python
+# version is installed (3.11, 3.12, 3.13, or 3.14). Pre-built wheels for the
+# newest Python only exist in newer releases of these packages.
 
 # --- Step 2: FastAPI backend --------------------------------------------------
 fastapi==0.115.6
@@ -20,23 +30,28 @@ pinecone-client==5.0.1
 python-jose[cryptography]==3.3.0
 
 # --- Agent orchestration: real LangGraph -------------------------------------
-langgraph==0.2.60
-langchain-core==0.3.28
+# Lower bounds; pip will pick a wheel compatible with the installed Python.
+langgraph>=0.2.60
+langchain-core>=0.3.28
 
 # --- Scientific & Quantum tools ----------------------------------------------
-qiskit==1.3.1
-qiskit-aer==0.15.1
-sympy==1.13.3
-arxiv==2.1.3
+# Lower bounds so pip can pick pre-built wheels for Python 3.11-3.14.
+qiskit>=1.3.1
+qiskit-aer>=0.15.1
+sympy>=1.13.3
+arxiv>=2.1.3
 
 # --- ML + Explainability -----------------------------------------------------
-numpy==2.1.3
-scikit-learn==1.5.2
-xgboost==2.1.3
-shap==0.46.0
+# Lower bounds so pip picks wheels matching the installed Python version.
+# scikit-learn 1.6+ has Python 3.13/3.14 wheels; 1.5.x does not.
+numpy>=2.1.3
+scipy>=1.14.0
+scikit-learn>=1.6.0
+xgboost>=2.1.3
+shap>=0.46.0
 
 # --- Experiment tracking / reproducibility -----------------------------------
-mlflow==2.19.0
+mlflow>=2.19.0
 
 # --- Testing ------------------------------------------------------------------
 pytest==8.3.4
