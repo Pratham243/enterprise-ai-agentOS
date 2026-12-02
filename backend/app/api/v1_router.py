@@ -15,6 +15,7 @@ from backend.app.api.routes import (
     evaluation,
     mcp,
     multi_agent,
+    oauth,
     rag,
     risk,
     tasks,
@@ -31,6 +32,7 @@ v1_router.include_router(audit.router)
 v1_router.include_router(workflow.router)
 v1_router.include_router(multi_agent.router)
 v1_router.include_router(mcp.router)
+v1_router.include_router(oauth.router)
 v1_router.include_router(approvals.router)
 v1_router.include_router(webhooks.router)
 v1_router.include_router(risk.router)

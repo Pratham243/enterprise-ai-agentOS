@@ -38,6 +38,32 @@ jobs:
       - name: Run tests
         run: python -m pytest tests/ -v
 
+  typescript-gateway-and-frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Typecheck & build TypeScript MCP Gateway
+        working-directory: mcp-gateway
+        run: |
+          npm install
+          npm run typecheck
+          npm run build
+
+      - name: Typecheck & build React + TypeScript Frontend
+        working-directory: frontend
+        run: |
+          npm install
+          npm run typecheck
+          npm run build
+
   # Future jobs:
   # lint:
   #   runs-on: ubuntu-latest

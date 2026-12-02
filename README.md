@@ -29,7 +29,10 @@ with full observability, evaluation, and enterprise deployment practices.
 | ORM | SQLAlchemy (async) + Alembic | Database models, queries, and versioned migrations |
 | AI framework | **LangGraph** `StateGraph` | Agent orchestration with planning & reflection nodes |
 | Multi-agent protocol | **A2A** (Agent-to-Agent) | Specialists collaborate through structured messages |
-| Tool protocol | MCP (Model Context Protocol) | Standardized tool discovery and execution |
+| Tool protocol | **MCP (Model Context Protocol)** | Standardized tool discovery + custom TypeScript MCP Gateway (`slack_notify`, `notion_sync_report`, `hubspot_crm_enrich`) |
+| IAM & Auth | **OAuth 2.0 / OIDC + RBAC** | Client Credentials, PKCE Authorization Code, token introspection, and scoped role hierarchy |
+| Frontend | **React + TypeScript + Vite** | Strongly typed dashboard UI (`src/types/agentos.ts`, `src/services/typedApi.ts`) |
+| MCP Gateway | **Node.js + TypeScript** | Standalone custom MCP server & HMAC-verified webhook ingestion (`mcp-gateway/`) |
 | Quantum computing | **Qiskit + Qiskit-Aer** | Circuit construction, simulation, Bell states |
 | Symbolic math | **SymPy** | Formal unitary verification of quantum gates |
 | Scientific literature | **arXiv API** | Real-time paper retrieval for research agents |
@@ -97,7 +100,11 @@ All business-logic endpoints are versioned under `/api/v1/`. Health probes stay 
 | POST | `/api/v1/approvals/{id}/resolve` | Approve or reject a request |
 | POST | `/api/v1/webhooks/trigger` | Receive webhook from automation platforms |
 | POST | `/api/v1/risk/predict` | Risk scoring with explanations |
+| POST | `/api/v1/oauth/token` | Issue OAuth 2.0 Bearer token (Client Credentials / PKCE) |
+| POST | `/api/v1/oauth/introspect` | RFC 7662 token introspection & IAM scope check |
+| GET | `/api/v1/oauth/userinfo` | OIDC-compliant userinfo & role claims |
 | POST | `/api/v1/evaluation/score` | Evaluate AI response quality |
+| GET | `/api/v1/evaluation/benchmark` | Aggregate RAG/Agentic AI evaluation & latency KPIs |
 | GET | `/api/v1/cache/stats` | Cache hit/miss statistics |
 | POST | `/api/v1/cache/clear` | Flush cached results |
 | POST | `/api/v1/audit/log` | Record an auditable event |

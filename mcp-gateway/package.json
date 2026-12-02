@@ -1,0 +1,15 @@
+{
+  "name": "agentos-mcp-gateway",
+  "version": "1.0.0",
+  "description": "Node.js + TypeScript custom MCP server & webhook integration gateway (Slack, Notion, HubSpot) for Enterprise AI AgentOS",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/server.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.2"
+  }
+}

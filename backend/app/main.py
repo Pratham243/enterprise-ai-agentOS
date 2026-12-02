@@ -24,6 +24,7 @@ from backend.app.api.routes import (
     health,
     mcp,
     multi_agent,
+    oauth,
     rag,
     risk,
     tasks,
@@ -98,6 +99,7 @@ app = FastAPI(
         {"name": "Workflow", "description": "LangGraph-style multi-step orchestration pipeline"},
         {"name": "Multi-Agent", "description": "Multi-agent orchestrator with specialized agents"},
         {"name": "MCP", "description": "Model Context Protocol tool discovery and execution"},
+        {"name": "IAM & OAuth 2.0", "description": "OAuth 2.0, OIDC UserInfo, PKCE, and IAM scope introspection"},
         {"name": "Approvals", "description": "Human-in-the-loop approval requests and resolution"},
         {"name": "Webhooks", "description": "External automation triggers (n8n, Zapier)"},
         {"name": "Risk Model", "description": "ML risk scoring with SHAP-style explanations"},
@@ -137,6 +139,7 @@ app.include_router(agent.router)
 app.include_router(workflow.router)
 app.include_router(multi_agent.router)
 app.include_router(mcp.router)
+app.include_router(oauth.router)
 app.include_router(approvals.router)
 app.include_router(webhooks.router)
 app.include_router(risk.router)
