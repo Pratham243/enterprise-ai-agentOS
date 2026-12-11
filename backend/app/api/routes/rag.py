@@ -10,6 +10,10 @@ from fastapi import APIRouter
 
 from backend.app.services.rag import ingest_document, retrieve
 from backend.app.services.cache import app_cache
+from backend.app.services.financial_extractor import (
+    FinancialFilingSchema,
+    extract_structured_filing,
+)
 
 router = APIRouter(prefix="/rag", tags=["RAG"])
 
@@ -84,3 +88,15 @@ async def query(request: QueryRequest) -> QueryResponse:
     )
     app_cache.set("rag_query", request.question, request.top_k, value=response.model_dump())
     return response
+
+
+class ExtractFilingRequest(BaseModel):
+    """Request body for structured corporate/financial filing extraction."""
+
+    raw_text: str = Field(..., min_length=1, max_length=100000)
+
+
+@router.post("/extract-filing", response_model=FinancialFilingSchema)
+async def extract_filing(request: ExtractFilingRequest) -> FinancialFilingSchema:
+    """Extract and validate structured financial metrics from noisy filing text/PDFs."""
+    return extract_structured_filing(request.raw_text)
