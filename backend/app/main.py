@@ -20,6 +20,7 @@ from backend.app.api.routes import (
     approvals,
     audit,
     cache_admin,
+    context_graphql,
     evaluation,
     health,
     mcp,
@@ -139,6 +140,7 @@ app.include_router(agent.router)
 app.include_router(workflow.router)
 app.include_router(multi_agent.router)
 app.include_router(mcp.router)
+app.include_router(context_graphql.router)
 app.include_router(oauth.router)
 app.include_router(approvals.router)
 app.include_router(webhooks.router)
